@@ -1,835 +1,630 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth dark">
+<html lang="vi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberLaw VN - Gỡ Rối Pháp Lý An Ninh Mạng</title>
-    <!-- Tailwind CSS CDN -->
+    <title>ANNINHMANG VN - Hệ thống Pháp lý An ninh mạng Tương lai</title>
+    <!-- Tích hợp Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        cyber: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            900: '#064e3b',
-                            dark: '#0a0f1d',
-                            card: '#111827',
-                            border: '#1f2937'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'glow': 'glow 3s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        glow: {
-                            '0%': { opacity: '0.4' },
-                            '100%': { opacity: '0.8' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Tích hợp Font chữ hiện đại -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.7);
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #02050e;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* 1. Hiệu ứng Lưới Phối Cảnh Không Gian Tương Lai (3D Perspective Cyber Grid) */
+        .perspective-container {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            perspective: 600px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .cyber-floor {
+            position: absolute;
+            bottom: -30%;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.14) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(70deg);
+            animation: moveFloor 6s linear infinite;
+            mask-image: linear-gradient(to top, rgba(0,0,0,1) 15%, transparent 80%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 15%, transparent 80%);
+        }
+        @keyframes moveFloor {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 60px; }
+        }
+
+        /* 2. Tia quét Hologram ngang màn hình */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), rgba(192, 132, 252, 0.8), transparent);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.8);
+            z-index: -1;
+            opacity: 0.45;
+            animation: scanScreen 9s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scanScreen {
+            0% { top: -5%; }
+            100% { top: 105%; }
+        }
+
+        /* 3. Quầng sáng phát xạ chuyển động */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -2;
+            pointer-events: none;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -40px) scale(1.2); }
+        }
+
+        /* 4. Thẻ Kính Mờ Neo-Glassmorphism */
+        .glass-card {
+            background: rgba(10, 17, 34, 0.68);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .neon-gradient-text {
-            background: linear-gradient(135deg, #34d399 0%, #38bdf8 50%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.9);
+            box-shadow: 0 0 32px rgba(34, 211, 238, 0.25), inset 0 0 18px rgba(34, 211, 238, 0.08);
+            transform: translateY(-6px);
         }
-        .hero-bg {
-            background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0f172a 60%, #030712 100%);
+        .neon-text-cyan {
+            text-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
         }
-        ::-webkit-scrollbar {
-            width: 8px;
+        .neon-text-purple {
+            text-shadow: 0 0 18px rgba(192, 132, 252, 0.7);
         }
-        ::-webkit-scrollbar-track {
-            background: #030712;
+        .neon-btn {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+            transition: all 0.3s ease;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #1f2937;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #059669;
+        .neon-btn:hover {
+            box-shadow: 0 0 32px rgba(6, 182, 212, 0.95);
+            transform: scale(1.03);
         }
     </style>
 </head>
-<body class="bg-cyber-dark text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-950 relative">
 
-    <header class="sticky top-0 z-50 bg-cyber-dark/80 backdrop-blur-xl border-b border-slate-800/80 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-shield-halved text-xl"></i>
-                </div>
-                <div>
-                    <span class="text-xl font-black tracking-tight neon-gradient-text">CyberLaw VN</span>
-                    <span class="block text-xs font-medium text-slate-400">Gỡ rối pháp lý An ninh mạng</span>
-                </div>
-            </div>
-            
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
-                <a href="#gioi-thieu" class="text-slate-300 hover:text-emerald-400 transition-colors">Giới thiệu</a>
-                <a href="#diem-nong" class="text-slate-300 hover:text-emerald-400 transition-colors">Quy định cốt lõi</a>
-                <a href="#go-roi" class="text-slate-300 hover:text-emerald-400 transition-colors">Gỡ rối pháp lý</a>
-                <a href="#tra-cuu" class="text-slate-300 hover:text-emerald-400 transition-colors">Tra cứu nhanh</a>
-                <a href="#quiz" class="text-slate-300 hover:text-emerald-400 transition-colors">Trắc nghiệm</a>
+    <!-- Lớp Nền Tương Lai Đa Tầng -->
+    <div class="perspective-container">
+        <div class="cyber-floor"></div>
+    </div>
+    <div class="scanline"></div>
+    <div class="ambient-orb w-[28rem] h-[28rem] bg-cyan-500/15 top-5 -left-24"></div>
+    <div class="ambient-orb w-[34rem] h-[34rem] bg-purple-600/15 bottom-10 -right-24" style="animation-delay: -7s;"></div>
+    <canvas id="cyberCanvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- Thanh điều hướng (Navbar) -->
+    <header class="sticky top-0 z-50 bg-[#02050e]/80 backdrop-blur-lg border-b border-cyan-500/25">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+                </span>
+                <span class="font-cyber text-xl md:text-2xl font-bold tracking-wider text-cyan-400 neon-text-cyan">
+                    ANNINHMANG<span class="text-purple-400">.VN</span>
+                </span>
+            </a>
+            <nav class="flex flex-wrap gap-4 md:gap-6 text-xs md:text-sm font-medium text-slate-300 mt-2 md:mt-0">
+                <a href="#tong-quan" class="hover:text-cyan-400 transition">Tổng quan</a>
+                <a href="#cac-dieu-luat" class="hover:text-cyan-400 transition">9 Điều luật cốt lõi</a>
+                <a href="#quyen-nghia-vu" class="hover:text-cyan-400 transition">Quyền & Nghĩa vụ</a>
+                <a href="#che-tai" class="hover:text-cyan-400 transition">Mức xử phạt</a>
+                <a href="#hoi-dap" class="hover:text-cyan-400 transition">Tình huống & Quiz</a>
             </nav>
-
-            <div class="flex items-center space-x-4">
-                <a href="#quiz" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 rounded-xl shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-brain mr-2"></i> Kiểm tra ngay
-                </a>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none p-2" aria-label="Menu">
-                    <i class="fa-solid fa-bars text-2xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-2xl border-b border-slate-800 px-6 pt-4 pb-6 space-y-3 shadow-2xl">
-            <a href="#gioi-thieu" class="block py-2 text-slate-200 font-semibold mobile-link hover:text-emerald-400">Giới thiệu</a>
-            <a href="#diem-nong" class="block py-2 text-slate-200 font-semibold mobile-link hover:text-emerald-400">Quy định cốt lõi</a>
-            <a href="#go-roi" class="block py-2 text-slate-200 font-semibold mobile-link hover:text-emerald-400">Gỡ rối pháp lý</a>
-            <a href="#tra-cuu" class="block py-2 text-slate-200 font-semibold mobile-link hover:text-emerald-400">Tra cứu nhanh</a>
-            <a href="#quiz" class="block py-2 text-slate-200 font-semibold mobile-link hover:text-emerald-400">Trắc nghiệm</a>
         </div>
     </header>
 
-    <section class="hero-bg text-white py-20 sm:py-28 lg:py-36 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:24px_24px]"></div>
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+    <!-- Phần Mở đầu (Hero Section) -->
+    <section class="relative py-20 md:py-28 px-4 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-cyan-400/40 bg-cyan-500/10 backdrop-blur-md text-cyan-300 text-xs font-semibold tracking-widest uppercase">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Hệ thống Tra cứu Pháp luật Số 4.0
+            </div>
+            <h1 class="font-cyber text-4xl md:text-6xl font-black text-white leading-tight mb-6">
+                GỠ RỐI PHÁP LÝ <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-500 neon-text-cyan">
+                    AN NINH MẠNG VIỆT NAM
+                </span>
+            </h1>
+            <p class="text-slate-300 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                Nền tảng trực quan hóa toàn diện <strong>Luật An ninh mạng 2018</strong> và các Nghị định hướng dẫn thi hành — trang bị lá chắn pháp lý vững chắc cho công dân trong kỷ nguyên số.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#cac-dieu-luat" class="px-8 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold tracking-wide neon-btn hover:bg-cyan-400">
+                    Tra cứu Điều luật
+                </a>
+                <a href="#che-tai" class="px-8 py-3.5 rounded-xl bg-slate-900/70 backdrop-blur-md border border-purple-500/50 text-purple-300 font-semibold hover:bg-purple-500/10 transition">
+                    Xem Bảng Mức Phạt
+                </a>
+            </div>
+        </div>
+    </section>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 px-4 py-2 rounded-full text-emerald-400 text-sm font-semibold backdrop-blur-md shadow-lg shadow-emerald-500/5">
-                        <i class="fa-solid fa-scale-balanced"></i>
-                        <span>Chủ đề 4: Hiểu đúng Luật An ninh mạng</span>
-                    </div>
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-none">
-                        Không gian mạng an toàn, <br><span class="neon-gradient-text">Ứng xử chuẩn pháp luật</span>
-                    </h1>
-                    <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                        Nền tảng gỡ rối pháp lý tương tác, giải đáp tình huống thực tế giúp công dân số tuân thủ Luật An ninh mạng một cách dễ hiểu và chuẩn xác nhất.
+    <!-- 01. Phần Tổng quan (Overview) -->
+    <section id="tong-quan" class="py-12 px-4">
+        <div class="max-w-7xl mx-auto glass-card rounded-3xl p-8 md:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <h2 class="font-cyber text-2xl md:text-3xl font-bold text-cyan-400 mb-4">
+                        01. Tổng quan Luật An ninh mạng
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        <strong>Luật An ninh mạng số 24/2018/QH14</strong> được Quốc hội khóa XIV thông qua ngày 12/06/2018, quy định các hoạt động bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội trên không gian mạng; trách nhiệm của cơ quan, tổ chức, cá nhân có liên quan.
                     </p>
-                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
-                        <button type="button" id="btn-explore" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 rounded-2xl shadow-xl shadow-emerald-500/25 transition-all transform hover:-translate-y-1 cursor-pointer">
-                            <i class="fa-solid fa-book-open-reader mr-2"></i> Khám phá gỡ rối pháp lý
-                        </button>
-                        <button type="button" id="btn-search-nav" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-2xl backdrop-blur-xl transition-all hover:border-emerald-500/50 cursor-pointer">
-                            <i class="fa-solid fa-magnifying-glass mr-2 text-emerald-400"></i> Tra cứu từ khóa
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-md animate-float">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 rounded-3xl blur-2xl opacity-40"></div>
-                        <div class="relative glass-panel p-6 sm:p-8 rounded-3xl space-y-6">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                                <div class="flex items-center space-x-2">
-                                    <div class="w-3 h-3 rounded-full bg-rose-500"></div>
-                                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
-                                    <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-                                </div>
-                                <span class="text-xs text-emerald-400 font-mono font-bold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Luật số 24/2018/QH14</span>
-                            </div>
-                            <div class="space-y-4">
-                                <div class="flex items-start space-x-4 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-emerald-500/30 transition-colors">
-                                    <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
-                                        <i class="fa-solid fa-user-shield text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-white font-semibold text-sm">Bảo vệ quyền & lợi ích hợp pháp</h3>
-                                        <p class="text-xs text-slate-400 mt-0.5">Chống xâm phạm danh dự, uy tín trên không gian mạng.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start space-x-4 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/30 transition-colors">
-                                    <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-xl">
-                                        <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-white font-semibold text-sm">Phòng chống tin giả</h3>
-                                        <p class="text-xs text-slate-400 mt-0.5">Ngăn chặn hành vi phát tán thông tin sai sự thật.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start space-x-4 p-3 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-indigo-500/30 transition-colors">
-                                    <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl">
-                                        <i class="fa-solid fa-database text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-white font-semibold text-sm">Bảo mật dữ liệu cá nhân</h3>
-                                        <p class="text-xs text-slate-400 mt-0.5">Quy định nghiêm ngặt về sử dụng thông tin cá nhân.</p>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-300 mt-4">
+                        <div class="p-3 rounded-xl bg-slate-950/60 border border-cyan-500/20">
+                            <span class="text-cyan-400 font-bold">✓ Phạm vi điều chỉnh:</span> Bảo vệ hệ thống thông tin quan trọng, phòng chống tấn công mạng, gián điệp mạng và tội phạm công nghệ cao.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/60 border border-purple-500/20">
+                            <span class="text-purple-400 font-bold">✓ Đối tượng áp dụng:</span> Mọi cơ quan, tổ chức, cá nhân Việt Nam và nước ngoài tham gia hoạt động trên không gian mạng tại Việt Nam.
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="gioi-thieu" class="py-24 bg-slate-950 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs bg-emerald-500/10 px-4 py-1.5 rounded-full border border-emerald-500/20">Tổng quan pháp luật</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Tại sao cần hiểu đúng Luật An ninh mạng?</h2>
-                <p class="text-slate-400 text-lg leading-relaxed">Luật An ninh mạng (có hiệu lực từ 01/01/2019) là hành lang pháp lý vững chắc bảo vệ chủ quyền quốc gia và quyền lợi hợp pháp của công dân trên không gian mạng.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-panel p-8 rounded-3xl hover:border-emerald-500/40 transition-all group">
-                    <div class="w-16 h-16 bg-gradient-to-tr from-emerald-500/20 to-teal-500/20 text-emerald-400 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform border border-emerald-500/30">
-                        <i class="fa-solid fa-flag"></i>
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-cyan-500/30">
+                        <div class="font-cyber text-3xl font-bold text-cyan-400">07</div>
+                        <div class="text-xs text-slate-400 mt-1">Chương luật</div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Bảo vệ Chủ quyền Quốc gia</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Phòng ngừa, đấu tranh, xử lý các hành vi xâm phạm an ninh quốc gia, chống phá trên không gian mạng.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-3xl hover:border-cyan-500/40 transition-all group">
-                    <div class="w-16 h-16 bg-gradient-to-tr from-cyan-500/20 to-blue-500/20 text-cyan-400 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform border border-cyan-500/30">
-                        <i class="fa-solid fa-people-group"></i>
+                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-purple-500/30">
+                        <div class="font-cyber text-3xl font-bold text-purple-400">43</div>
+                        <div class="text-xs text-slate-400 mt-1">Điều khoản</div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Bảo vệ Quyền Công dân</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Bảo vệ danh dự, nhân phẩm, uy tín và tài sản của cá nhân trước các hành vi lừa đảo hoặc bôi nhọ.</p>
-                </div>
-
-                <div class="glass-panel p-8 rounded-3xl hover:border-indigo-500/40 transition-all group">
-                    <div class="w-16 h-16 bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 text-indigo-400 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform border border-indigo-500/30">
-                        <i class="fa-solid fa-network-wired"></i>
+                    <div class="col-span-2 p-5 rounded-2xl bg-slate-950/80 border border-emerald-500/30">
+                        <div class="font-cyber text-xl font-bold text-emerald-400">01/01/2019</div>
+                        <div class="text-xs text-slate-400 mt-1">Ngày chính thức có hiệu lực thi hành</div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Trật tự An toàn Xã hội</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Duy trì không gian mạng lành mạnh, minh bạch, ngăn chặn tệ nạn xã hội và tin giả gây hoang mang.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="diem-nong" class="py-24 bg-slate-900/60 relative border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-cyan-400 font-bold uppercase tracking-widest text-xs bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">Điểm nóng pháp lý</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">4 Quy định Cốt lõi Người dùng Cần Biết</h2>
-                <p class="text-slate-400 text-lg leading-relaxed">Nắm vững các quy định này giúp bạn tránh những rủi ro pháp lý vô tình mắc phải khi tham gia mạng xã hội.</p>
+    <!-- 02. Phần 9 Điều Luật Cốt Lõi + Bộ Lọc Tìm Kiếm -->
+    <section id="cac-dieu-luat" class="py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <h2 class="font-cyber text-2xl md:text-3xl font-bold text-white mb-2">
+                        02. Hệ thống <span class="text-cyan-400">9 Điều luật Trọng tâm</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm">Nhập từ khóa (ví dụ: dữ liệu, trẻ em, tin giả, doanh nghiệp, tấn công...) để tra cứu tức thì.</p>
+                </div>
+                <div class="w-full md:w-96">
+                    <input type="text" id="searchInput" onkeyup="searchLaw()" 
+                        placeholder="🔍 Nhập từ khóa tra cứu điều luật..." 
+                        class="w-full px-4 py-3.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-cyan-500/50 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40">
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between hover:border-amber-500/40 transition-all">
+            <div id="lawContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Điều 8 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono">01</div>
-                            <h3 class="text-2xl font-bold text-white">Xử lý Tin giả & Tin sai sự thật</h3>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Nghiêm cấm đăng tải, chia sẻ thông tin sai sự thật gây hoang mang dư luận hoặc xúc phạm danh dự người khác. Việc chia sẻ lại tin giả (share) cũng chịu trách nhiệm pháp lý tương đương.
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">Điều 8</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Các hành vi bị nghiêm cấm</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Nghiêm cấm đăng tải thông tin chống phá Nhà nước, xuyên tạc lịch sử, xúc phạm danh dự nhân phẩm, tung tin sai sự thật gây hoang mang dư luận hoặc chiếm đoạt tài sản qua mạng.
                         </p>
                     </div>
-                    <div class="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl border-t border-r border-b border-amber-500/20">
-                        <p class="text-xs font-bold text-amber-400 uppercase tracking-wide">Mức xử phạt:</p>
-                        <p class="text-sm text-amber-200 mt-1">Phạt tiền từ 10 - 20 triệu đồng theo Nghị định 15/2020/NĐ-CP.</p>
-                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-cyan-400 font-medium">#HanhViCam #TinGia</div>
                 </div>
 
-                <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between hover:border-emerald-500/40 transition-all">
+                <!-- Điều 9 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl font-black font-mono">02</div>
-                            <h3 class="text-2xl font-bold text-white">Bảo vệ Dữ liệu Cá nhân</h3>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Dữ liệu cá nhân (CCCD, số điện thoại, hình ảnh riêng tư, tài khoản ngân hàng) được pháp luật bảo vệ nghiêm ngặt. Nghiêm cấm thu thập, mua bán, chia sẻ trái phép.
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">Điều 9</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Xử lý vi phạm pháp luật</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Người vi phạm quy định của Luật An ninh mạng tùy theo tính chất, mức độ mà bị xử lý kỷ luật, xử phạt hành chính hoặc truy cứu trách nhiệm hình sự; nếu gây thiệt hại phải bồi thường.
                         </p>
                     </div>
-                    <div class="bg-emerald-500/10 border-l-4 border-emerald-500 p-4 rounded-r-xl border-t border-r border-b border-emerald-500/20">
-                        <p class="text-xs font-bold text-emerald-400 uppercase tracking-wide">Lưu ý quan trọng:</p>
-                        <p class="text-sm text-emerald-200 mt-1">Không tự ý đăng ảnh chụp CCCD hoặc bảng điểm cá nhân của người khác lên mạng.</p>
-                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-rose-400 font-medium">#CheTai #BoiThuongThietHai</div>
                 </div>
 
-                <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between hover:border-blue-500/40 transition-all">
+                <!-- Điều 16 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/30 flex items-center justify-center text-xl font-black font-mono">03</div>
-                            <h3 class="text-2xl font-bold text-white">An toàn & An ninh Thông tin</h3>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Nghiêm cấm các hành vi tấn công mạng, phát tán mã độc, chiếm đoạt tài khoản (hack Facebook, Zalo), hoặc làm tê liệt hệ thống thông tin.
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/30">Điều 16</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Phòng ngừa thông tin vi phạm</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Ngăn chặn, gỡ bỏ thông tin có nội dung tuyên truyền chống phá, kích động bạo lực, đồi trụy, tệ nạn xã hội, đánh bạc hoặc xâm phạm bí mật đời tư cá nhân trên không gian mạng.
                         </p>
                     </div>
-                    <div class="bg-blue-500/10 border-l-4 border-blue-500 p-4 rounded-r-xl border-t border-r border-b border-blue-500/20">
-                        <p class="text-xs font-bold text-blue-400 uppercase tracking-wide">Quy định pháp lý:</p>
-                        <p class="text-sm text-blue-200 mt-1">Xử lý hình sự theo Điều 289 Bộ luật Hình sự với án tù lên đến 12 năm.</p>
-                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-purple-400 font-medium">#BaoVeDoiTu #GoBoThongTin</div>
                 </div>
 
-                <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between hover:border-purple-500/40 transition-all">
+                <!-- Điều 17 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center space-x-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/30 flex items-center justify-center text-xl font-black font-mono">04</div>
-                            <h3 class="text-2xl font-bold text-white">Trách nhiệm của Người dùng MXH</h3>
-                        </div>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Người sử dụng mạng xã hội phải cung cấp thông tin thật khi đăng ký tài khoản và chịu trách nhiệm hoàn toàn về nội dung do mình đăng tải hoặc bình luận.
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Điều 17</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Phòng, chống gián điệp mạng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Bảo vệ bí mật nhà nước, bí mật công tác, bí mật kinh doanh, bí mật cá nhân và gia đình; nghiêm cấm hành vi nghe lén, ghi âm, thu thập trái phép dữ liệu truyền qua mạng.
                         </p>
                     </div>
-                    <div class="bg-purple-500/10 border-l-4 border-purple-500 p-4 rounded-r-xl border-t border-r border-b border-purple-500/20">
-                        <p class="text-xs font-bold text-purple-400 uppercase tracking-wide">Quy tắc ứng xử:</p>
-                        <p class="text-sm text-purple-200 mt-1">Ứng xử văn minh, tôn trọng pháp luật, không dùng lời lẽ thô tục miệt thị người khác.</p>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-emerald-400 font-medium">#GianDiepMang #BiMatCaNhan</div>
+                </div>
+
+                <!-- Điều 18 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30">Điều 18</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Phòng, chống tấn công mạng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Nghiêm cấm phát tán phần mềm độc hại (virus, ransomware), tấn công từ chối dịch vụ (DDoS), xâm nhập trái phép chiếm quyền điều khiển hệ thống thông tin và tài khoản cá nhân.
+                        </p>
                     </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-sky-400 font-medium">#TanCongMang #MaDoc</div>
+                </div>
+
+                <!-- Điều 19 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Điều 19</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Phòng, chống khủng bố mạng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Cơ quan nhà nước có thẩm quyền áp dụng các biện pháp kỹ thuật để vô hiệu hóa nguồn tấn công khủng bố mạng, bảo vệ hạ tầng thông tin trọng yếu quốc gia.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-indigo-400 font-medium">#AnNinhQuocGia #HaTangSo</div>
+                </div>
+
+                <!-- Điều 26 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Điều 26</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Bảo đảm an toàn dữ liệu người dùng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Doanh nghiệp cung cấp dịch vụ trên mạng viễn thông, Internet phải xác thực thông tin khi người dùng đăng ký tài khoản số, bảo mật dữ liệu và lưu trữ dữ liệu tại Việt Nam theo quy định.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-amber-400 font-medium">#DuLieuNguoiDung #DoanhNghiep</div>
+                </div>
+
+                <!-- Điều 29 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-pink-500/15 text-pink-400 border border-pink-500/30">Điều 29</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Bảo vệ trẻ em trên không gian mạng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Trẻ em có quyền được bảo vệ, tiếp cận thông tin lành mạnh; gia đình, nhà trường và nền tảng mạng xã hội có trách nhiệm ngăn chặn nội dung độc hại, bắt nạt và xâm hại trẻ em.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-pink-400 font-medium">#BaoVeTreEm #AnToanMang</div>
+                </div>
+
+                <!-- Điều 42 -->
+                <div class="law-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-cyber px-3 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30">Điều 42</span>
+                        <h3 class="text-lg font-bold text-white mt-4 mb-2.5">Trách nhiệm của cơ quan, tổ chức, cá nhân</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Mọi công dân có trách nhiệm tuân thủ quy định pháp luật về an ninh mạng, kịp thời thông báo cho lực lượng chuyên trách khi phát hiện hành vi tấn công hoặc nguy cơ mất an ninh mạng.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800/80 text-xs text-teal-400 font-medium">#TrachNhiemCongDan #ToGiac</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="go-roi" class="py-24 bg-slate-950 relative border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs bg-emerald-500/10 px-4 py-1.5 rounded-full border border-emerald-500/20">Khu vực tương tác</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Gỡ Rối Pháp Lý - Tình Huống Thực Tế</h2>
-                <p class="text-slate-400 text-lg leading-relaxed">Bấm vào các tình huống phổ biến dưới đây để xem giải pháp xử lý chuẩn theo Luật An ninh mạng.</p>
+    <!-- 03. Quyền và Nghĩa vụ của Công dân Số -->
+    <section id="quyen-nghia-vu" class="py-12 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Cột Quyền lợi -->
+            <div class="glass-card rounded-3xl p-8 border-cyan-500/30">
+                <h3 class="font-cyber text-xl font-bold text-cyan-400 mb-5 flex items-center gap-2">
+                    <span>🛡️</span> Quyền của Công dân trên mạng
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 font-bold">01.</span>
+                        <span>Được tự do tiếp cận thông tin, bày tỏ quan điểm cá nhân trong khuôn khổ pháp luật cho phép.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 font-bold">02.</span>
+                        <span>Được bảo vệ bí mật đời tư, dữ liệu cá nhân, hình ảnh và danh dự, nhân phẩm trên không gian mạng.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 font-bold">03.</span>
+                        <span>Có quyền yêu cầu doanh nghiệp cung cấp dịch vụ gỡ bỏ thông tin sai sự thật, xúc phạm mình.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-cyan-400 font-bold">04.</span>
+                        <span>Được cơ quan chức năng bảo vệ và hỗ trợ xử lý khi bị lừa đảo, chiếm đoạt tài khoản hoặc tấn công mạng.</span>
+                    </li>
+                </ul>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-7 space-y-4" id="faq-list">
-                    <div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all border border-slate-800">
-                        <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors cursor-pointer">
-                            <span class="flex items-center text-base sm:text-lg pr-4">
-                                <i class="fa-solid fa-circle-question text-emerald-400 mr-3 flex-shrink-0"></i>
-                                Thấy bài viết bóc phốt chưa rõ thực hư, tôi bấm "Chia sẻ" (Share) thì có vi phạm không?
-                            </span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 flex-shrink-0"></i>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-slate-300 border-t border-slate-800 pt-4 leading-relaxed text-sm">
-                            <p class="font-bold text-emerald-400 mb-2">👉 Giải đáp chuẩn pháp luật:</p>
-                            <p><strong>CÓ VI PHẠM.</strong> Người bấm chia sẻ (share) thông tin sai sự thật, bôi nhọ danh dự người khác chịu trách nhiệm ngang với người đăng bài gốc nếu thông tin đó gây hậu quả xấu.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all border border-slate-800">
-                        <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors cursor-pointer">
-                            <span class="flex items-center text-base sm:text-lg pr-4">
-                                <i class="fa-solid fa-circle-question text-emerald-400 mr-3 flex-shrink-0"></i>
-                                Bị người khác dùng tài khoản ảo chửi bới, lăng mạ trên Facebook thì phải làm sao?
-                            </span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 flex-shrink-0"></i>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-slate-300 border-t border-slate-800 pt-4 leading-relaxed text-sm">
-                            <p class="font-bold text-emerald-400 mb-2">👉 Giải đáp chuẩn pháp luật:</p>
-                            <p>Không nên đôi co hay chửi lại. Hãy chụp màn hình toàn bộ tin nhắn, bình luận lăng mạ, ghi lại URL trang cá nhân đối tượng và gửi đơn trình báo đến cơ quan công an nơi cư trú.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all border border-slate-800">
-                        <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors cursor-pointer">
-                            <span class="flex items-center text-base sm:text-lg pr-4">
-                                <i class="fa-solid fa-circle-question text-emerald-400 mr-3 flex-shrink-0"></i>
-                                Chia sẻ link xem bóng đá lậu, phim bản quyền có vi phạm Luật An ninh mạng không?
-                            </span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 flex-shrink-0"></i>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-slate-300 border-t border-slate-800 pt-4 leading-relaxed text-sm">
-                            <p class="font-bold text-emerald-400 mb-2">👉 Giải đáp chuẩn pháp luật:</p>
-                            <p><strong>CÓ VI PHẠM.</strong> Hành vi phát tán đường link xem bản quyền trái phép vi phạm Luật Sở hữu trí tuệ và có thể bị xử lý hành chính hoặc hình sự tùy mức độ thiệt hại.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all border border-slate-800">
-                        <button class="faq-btn w-full px-6 py-5 text-left font-bold text-white flex justify-between items-center hover:bg-slate-900/50 transition-colors cursor-pointer">
-                            <span class="flex items-center text-base sm:text-lg pr-4">
-                                <i class="fa-solid fa-circle-question text-emerald-400 mr-3 flex-shrink-0"></i>
-                                Đăng tải hình ảnh cá nhân của người khác lên mạng mà chưa được phép có bị phạt không?
-                            </span>
-                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300 flex-shrink-0"></i>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-slate-300 border-t border-slate-800 pt-4 leading-relaxed text-sm">
-                            <p class="font-bold text-emerald-400 mb-2">👉 Giải đáp chuẩn pháp luật:</p>
-                            <p>Theo Bộ luật Dân sự và Luật An ninh mạng, hình ảnh cá nhân được bảo vệ. Sử dụng trái phép ảnh người khác để bêu xấu hoặc kinh doanh có thể bị phạt từ 10 - 20 triệu đồng.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 glass-panel p-8 rounded-3xl relative overflow-hidden border border-slate-800">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl"></div>
-                    <div class="relative z-10 space-y-6">
-                        <div class="inline-flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-lg text-xs font-bold border border-emerald-500/20">
-                            <i class="fa-solid fa-headset"></i>
-                            <span>Tư vấn trực tuyến nhanh</span>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white">Bạn có thắc mắc pháp lý riêng?</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Hãy nhập câu hỏi hoặc tình huống bạn đang gặp phải. Hệ thống sẽ phân tích và đưa ra hướng xử lý phù hợp.
-                        </p>
-                        <div class="space-y-4">
-                            <div>
-                                <label for="custom-query-input" class="block text-xs font-medium text-slate-400 mb-2">Nhập tình huống của bạn:</label>
-                                <textarea id="custom-query-input" rows="3" class="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl p-3 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" placeholder="Ví dụ: Tôi bị tài khoản lạ lăng mạ đòi nợ..."></textarea>
-                            </div>
-                            <button type="button" id="submit-custom-query" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2 cursor-pointer">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                <span>Gửi yêu cầu gỡ rối</span>
-                            </button>
-                        </div>
-                        <div id="custom-query-result" class="hidden bg-slate-900/90 border border-slate-700 p-4 rounded-xl text-sm text-slate-300 space-y-2">
-                            <p class="font-semibold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Hướng dẫn xử lý:</p>
-                            <p id="query-advice-text">Đang phân tích tình huống...</p>
-                        </div>
-                    </div>
-                </div>
+            <!-- Cột Nghĩa vụ & Cảnh báo -->
+            <div class="glass-card rounded-3xl p-8 border-rose-500/30">
+                <h3 class="font-cyber text-xl font-bold text-rose-400 mb-5 flex items-center gap-2">
+                    <span>⚠️</span> Nghĩa vụ & Hành vi Tuyệt đối Tránh
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex items-start gap-3">
+                        <span class="text-rose-400 font-bold">✕</span>
+                        <span>Không đăng tải, chia sẻ tin giả (Fake News), tin chưa kiểm chứng gây hoang mang dư luận.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-rose-400 font-bold">✕</span>
+                        <span>Không bôi nhọ, vu khống, công khai thông tin cá nhân (số điện thoại, CCCD, ảnh riêng tư) của người khác.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-rose-400 font-bold">✕</span>
+                        <span>Không phát tán link lừa đảo (Phishing), mã độc, hoặc tham gia đánh bạc, cá độ trực tuyến.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-rose-400 font-bold">✕</span>
+                        <span>Chịu trách nhiệm hoàn toàn trước pháp luật về mọi nội dung do tài khoản của mình đăng tải hoặc chia sẻ.</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <section id="tra-cuu" class="py-24 bg-slate-900/60 relative border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
-                <span class="text-cyan-400 font-bold uppercase tracking-widest text-xs bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">Công cụ thông minh</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Góc Tra Cứu Tình Huống Nhanh</h2>
-                <p class="text-slate-400 text-lg leading-relaxed">Tìm kiếm từ khóa: <span class="font-semibold text-white">"tin giả", "xúc phạm", "lừa đảo", "bản quyền", "dữ liệu cá nhân", "hack"</span>.</p>
-            </div>
-
-            <div class="max-w-2xl mx-auto mb-12">
-                <div class="relative">
-                    <input type="text" id="search-input" class="w-full pl-14 pr-4 py-4 bg-slate-900/90 border border-slate-700 rounded-2xl shadow-xl text-lg text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all backdrop-blur-xl" placeholder="Nhập từ khóa cần tra cứu (ví dụ: bôi nhọ, lộ thông tin)...">
-                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
-                </div>
-            </div>
-
-            <div id="search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                <!-- Populated dynamically via JS -->
-            </div>
-        </div>
-    </section>
-
-    <section id="quiz" class="py-24 bg-slate-950 relative border-t border-slate-800/80">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 space-y-4">
-                <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs bg-emerald-500/10 px-4 py-1.5 rounded-full border border-emerald-500/20">Kiểm tra kiến thức</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Quiz Trắc Nghiệm Luật An Ninh Mạng</h2>
-                <p class="text-slate-400 text-lg leading-relaxed">Thử thách 5 câu hỏi nhanh để đánh giá mức độ hiểu biết và tuân thủ pháp luật mạng của bạn.</p>
-            </div>
-
-            <div class="glass-panel rounded-3xl p-8 shadow-2xl border border-slate-800">
-                <div id="quiz-container">
-                    <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                        <span id="question-tracker" class="text-sm font-bold text-emerald-400 uppercase font-mono">Câu hỏi 1 / 5</span>
-                        <span id="quiz-score-live" class="text-sm font-medium text-slate-400">Điểm số: 0</span>
-                    </div>
-
-                    <div id="question-box" class="space-y-6">
-                        <h3 id="question-text" class="text-xl font-bold text-white">Đang tải câu hỏi...</h3>
-                        <div id="options-box" class="space-y-3">
-                            <!-- Options injected by JS -->
-                        </div>
-                    </div>
-
-                    <div class="mt-8 flex justify-end">
-                        <button type="button" id="next-question-btn" class="hidden px-6 py-3 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold rounded-xl transition-all shadow-md shadow-emerald-500/20 cursor-pointer">
-                            Câu tiếp theo <i class="fa-solid fa-arrow-right ml-2"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div id="quiz-result" class="hidden text-center py-8 space-y-6">
-                    <div class="w-20 h-20 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h3 class="text-3xl font-black text-white">Hoàn thành xuất sắc!</h3>
-                    <p id="final-score-text" class="text-lg text-slate-300">Bạn đã trả lời đúng 5/5 câu hỏi.</p>
-                    <p class="text-slate-400 text-sm max-w-md mx-auto">Bạn nắm rất vững các quy định của Luật An ninh mạng. Hãy tiếp tục lan truyền ý thức công dân số văn minh nhé!</p>
-                    <button type="button" id="restart-quiz-btn" class="px-8 py-3.5 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/20 cursor-pointer">
-                        Làm lại trắc nghiệm <i class="fa-solid fa-rotate-right ml-2"></i>
-                    </button>
-                </div>
+    <!-- 04. Bảng Mức Xử Phạt Tham Khảo (Nghị định 15/2020/NĐ-CP & Bộ luật Hình sự) -->
+    <section id="che-tai" class="py-14 px-4">
+        <div class="max-w-7xl mx-auto glass-card rounded-3xl p-8">
+            <h2 class="font-cyber text-2xl md:text-3xl font-bold text-white mb-2">
+                03. Chế tài <span class="text-purple-400 neon-text-purple">Xử phạt Vi phạm</span>
+            </h2>
+            <p class="text-slate-400 text-sm mb-6">Tổng hợp mức xử phạt phổ biến đối với cá nhân theo Nghị định 15/2020/NĐ-CP (sửa đổi bởi NĐ 14/2022/NĐ-CP).</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b border-cyan-500/30 text-cyan-400 font-cyber text-xs uppercase">
+                            <th class="py-3 px-4">Hành vi vi phạm</th>
+                            <th class="py-3 px-4">Mức phạt hành chính (Cá nhân)</th>
+                            <th class="py-3 px-4">Hình thức bổ sung / Hình sự</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                        <tr class="hover:bg-slate-900/50">
+                            <td class="py-3.5 px-4 font-medium">Chia sẻ thông tin giả mạo, sai sự thật, xuyên tạc, xúc phạm danh dự</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-semibold">5.000.000đ – 10.000.000đ</td>
+                            <td class="py-3.5 px-4 text-slate-400">Buộc gỡ bỏ thông tin sai sự thật; có thể truy cứu hình sự nếu gây hậu quả nghiêm trọng.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/50">
+                            <td class="py-3.5 px-4 font-medium">Thu thập, sử dụng, phát tán trái phép thông tin cá nhân người khác</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-semibold">10.000.000đ – 20.000.000đ</td>
+                            <td class="py-3.5 px-4 text-slate-400">Buộc tiêu hủy dữ liệu thu thập trái phép và bồi thường thiệt hại.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/50">
+                            <td class="py-3.5 px-4 font-medium">Giả mạo trang thông tin điện tử, tài khoản mạng xã hội của tổ chức/cá nhân</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-semibold">10.000.000đ – 20.000.000đ</td>
+                            <td class="py-3.5 px-4 text-slate-400">Tịch thu tang vật, phương tiện vi phạm.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/50">
+                            <td class="py-3.5 px-4 font-medium">Tấn công mạng, phát tán mã độc, chiếm đoạt tài khoản, lừa đảo qua mạng</td>
+                            <td class="py-3.5 px-4 text-rose-400 font-semibold">Phạt đến 50.000.000đ hoặc Hình sự</td>
+                            <td class="py-3.5 px-4 text-rose-300">Phạt tù từ 6 tháng đến 20 năm (Điều 289, 290 Bộ luật Hình sự).</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-400 flex items-center justify-center text-slate-950 font-black">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <div>
-                        <span class="text-lg font-bold text-white">CyberLaw VN</span>
-                        <span class="block text-xs text-slate-500">Chủ đề 4: Gỡ rối pháp lý - Luật An ninh mạng</span>
-                    </div>
+    <!-- 05. Tình huống thực tế & Trắc nghiệm nhanh -->
+    <section id="hoi-dap" class="py-16 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="font-cyber text-2xl md:text-3xl font-bold text-center text-white mb-10">
+                04. Giải đáp Tình huống & <span class="text-cyan-400 neon-text-cyan">Kiểm tra Kiến thức</span>
+            </h2>
+            
+            <div class="space-y-4 mb-12">
+                <details class="glass-card rounded-2xl p-6 cursor-pointer group">
+                    <summary class="font-bold text-cyan-300 flex justify-between items-center list-none">
+                        <span>1. Chỉ nhấn nút "Share" (Chia sẻ) bài viết tin giả của người khác có bị phạt không?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                        <strong>Có.</strong> Hành vi chia sẻ công khai thông tin sai sự thật được pháp luật xác định là hành vi "cung cấp, chia sẻ thông tin giả mạo, sai sự thật" và bị xử phạt từ 5 - 10 triệu đồng đối với cá nhân.
+                    </p>
+                </details>
+
+                <details class="glass-card rounded-2xl p-6 cursor-pointer group">
+                    <summary class="font-bold text-cyan-300 flex justify-between items-center list-none">
+                        <span>2. Bị kẻ xấu hack Facebook rồi nhắn tin mượn tiền bạn bè thì xử lý thế nào?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                        Ngay lập tức thông báo cho người thân, bạn bè qua các kênh khác (điện thoại, Zalo) để cảnh báo không chuyển tiền; lưu lại số tài khoản ngân hàng của kẻ lừa đảo và trình báo ngay cho cơ quan Công an gần nhất.
+                    </p>
+                </details>
+
+                <details class="glass-card rounded-2xl p-6 cursor-pointer group">
+                    <summary class="font-bold text-cyan-300 flex justify-between items-center list-none">
+                        <span>3. Đăng ảnh chụp màn hình tin nhắn riêng tư của người khác lên mạng có vi phạm không?</span>
+                        <span class="text-cyan-400 group-open:rotate-180 transition">▼</span>
+                    </summary>
+                    <p class="text-slate-300 text-sm mt-4 leading-relaxed">
+                        <strong>Vi phạm.</strong> Theo Bộ luật Dân sự và Luật An ninh mạng, thư tín, tin nhắn điện tử thuộc bí mật đời tư cá nhân. Việc tự ý công khai khi chưa có sự đồng ý của người trong cuộc là hành vi trái pháp luật.
+                    </p>
+                </details>
+            </div>
+
+            <!-- Mini Quiz Tương tác -->
+            <div class="glass-card rounded-3xl p-8 border-purple-500/40 text-center">
+                <span class="text-xs font-cyber px-3 py-1 rounded-full bg-purple-500/20 text-purple-300">MINI QUIZ</span>
+                <h3 class="text-xl font-bold text-white mt-3 mb-2">Thử thách nhanh: Luật An ninh mạng chính thức có hiệu lực từ ngày nào?</h3>
+                <p class="text-slate-400 text-sm mb-6">Chọn đáp án đúng bên dưới để kiểm tra trí nhớ của bạn:</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="checkQuiz(false)" class="px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-sm font-semibold transition">A. 12/06/2018</button>
+                    <button onclick="checkQuiz(true)" class="px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-sm font-semibold transition">B. 01/01/2019</button>
+                    <button onclick="checkQuiz(false)" class="px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-sm font-semibold transition">C. 01/01/2020</button>
                 </div>
-                <p class="text-sm text-slate-500 text-center md:text-left">
-                    Thiết kế phục vụ tuyên truyền và nâng cao nhận thức pháp luật cho cộng đồng. Tuân thủ pháp luật Việt Nam.
-                </p>
-                <div class="flex space-x-4 text-xl">
-                    <a href="#gioi-thieu" class="hover:text-emerald-400 transition-colors"><i class="fa-solid fa-house"></i></a>
-                    <a href="#go-roi" class="hover:text-emerald-400 transition-colors"><i class="fa-solid fa-book"></i></a>
-                    <a href="#quiz" class="hover:text-emerald-400 transition-colors"><i class="fa-solid fa-brain"></i></a>
-                </div>
+                <p id="quizResult" class="mt-4 text-sm font-bold hidden"></p>
             </div>
         </div>
+    </section>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="border-t border-cyan-500/25 bg-[#010308]/90 backdrop-blur-md py-8 px-4 text-center text-slate-500 text-sm">
+        <p class="font-cyber text-cyan-400/90 mb-2">CYBERLAW VN — FUTURE LEGAL SYSTEM</p>
+        <p>Dự án Tuyên truyền & Phổ biến Giáo dục Pháp luật An ninh mạng Việt Nam.</p>
     </footer>
 
+    <!-- Script Tương tác & Hiệu ứng Nền Chuyển Động Tương Lai -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const btnExplore = document.getElementById('btn-explore');
-            const btnSearchNav = document.getElementById('btn-search-nav');
-
-            if (btnExplore) {
-                btnExplore.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const target = document.getElementById('go-roi');
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                });
+        // 1. Lọc điều luật theo từ khóa
+        function searchLaw() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('law-card');
+            for (let i = 0; i < cards.length; i++) {
+                const text = cards[i].innerText.toLowerCase();
+                cards[i].style.display = text.includes(input) ? "flex" : "none";
             }
+        }
 
-            if (btnSearchNav) {
-                btnSearchNav.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const target = document.getElementById('tra-cuu');
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        const searchInput = document.getElementById('search-input');
-                        if (searchInput) searchInput.focus();
-                    }
-                });
+        // 2. Xử lý Mini Quiz
+        function checkQuiz(isCorrect) {
+            const res = document.getElementById('quizResult');
+            res.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+            if (isCorrect) {
+                res.innerText = "🎉 Chính xác! Luật An ninh mạng số 24/2018/QH14 có hiệu lực từ ngày 01/01/2019.";
+                res.classList.add('text-emerald-400');
+            } else {
+                res.innerText = "❌ Chưa đúng rồi! Gợi ý: Luật được thông qua tháng 6/2018 và có hiệu lực vào đầu năm sau đó.";
+                res.classList.add('text-rose-400');
             }
+        }
 
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+        // 3. Hiệu ứng Nền Mạng Lưới Hạt & Luồng Dữ Liệu Tương Lai (Canvas)
+        const canvas = document.getElementById('cyberCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 160 };
 
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
-                mobileLinks.forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                    });
-                });
-            }
-
-            const faqItems = document.querySelectorAll('.faq-item');
-            faqItems.forEach(item => {
-                const btn = item.querySelector('.faq-btn');
-                const content = item.querySelector('.faq-content');
-                const icon = btn.querySelector('.fa-chevron-down');
-
-                btn.addEventListener('click', () => {
-                    const isOpen = !content.classList.contains('hidden');
-                    
-                    faqItems.forEach(other => {
-                        other.querySelector('.faq-content').classList.add('hidden');
-                        const otherIcon = other.querySelector('.fa-chevron-down');
-                        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-                    });
-
-                    if (isOpen) {
-                        content.classList.add('hidden');
-                        if (icon) icon.style.transform = 'rotate(0deg)';
-                    } else {
-                        content.classList.remove('hidden');
-                        if (icon) icon.style.transform = 'rotate(180deg)';
-                    }
-                });
-            });
-
-            const submitCustomQueryBtn = document.getElementById('submit-custom-query');
-            const customQueryInput = document.getElementById('custom-query-input');
-            const customQueryResult = document.getElementById('custom-query-result');
-            const queryAdviceText = document.getElementById('query-advice-text');
-
-            if (submitCustomQueryBtn && customQueryInput && customQueryResult) {
-                submitCustomQueryBtn.addEventListener('click', () => {
-                    const val = customQueryInput.value.trim();
-                    if (!val) {
-                        customQueryResult.classList.remove('hidden');
-                        queryAdviceText.innerHTML = `<span class="text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Vui lòng nhập nội dung tình huống vào ô trống trước khi gửi yêu cầu!</span>`;
-                        return;
-                    }
-                    customQueryResult.classList.remove('hidden');
-                    queryAdviceText.innerHTML = "Đang phân tích quy định pháp luật liên quan...";
-                    
-                    setTimeout(() => {
-                        queryAdviceText.innerHTML = `Dựa trên tình huống <strong>"${val}"</strong>:<br>1. Hành vi này có thể liên quan đến các quy định bảo vệ danh dự nhân phẩm hoặc an ninh thông tin.<br>2. <strong>Khuyến nghị:</strong> Lưu lại chứng cứ (chụp màn hình), không tranh cãi tiêu cực và trình báo cơ quan chức năng khi bị xâm phạm nghiêm trọng.`;
-                    }, 600);
-                });
-            }
-
-            const searchDatabase = [
-                {
-                    keyword: "tin giả",
-                    title: "Phát tán tin giả trên mạng xã hội",
-                    summary: "Xử phạt hành chính từ 10 - 20 triệu đồng theo Nghị định 15/2020/NĐ-CP hoặc truy cứu trách nhiệm hình sự nếu gây hậu quả nghiêm trọng.",
-                    tag: "Tin giả & Sai sự thật"
-                },
-                {
-                    keyword: "xúc phạm",
-                    title: "Xúc phạm danh dự, nhân phẩm người khác",
-                    summary: "Hành vi lăng mạ, bôi nhọ người khác trên không gian mạng có thể bị kiện dân sự bồi thường thiệt hại và xử lý vi phạm hành chính.",
-                    tag: "Quyền nhân thân"
-                },
-                {
-                    keyword: "lừa đảo",
-                    title: "Lừa đảo chiếm đoạt tài sản trên mạng",
-                    summary: "Tội phạm công nghệ cao sử dụng thủ đoạn gian dối trên mạng có thể bị phạt tù từ 6 tháng đến chung thân theo Điều 290 Bộ luật Hình sự.",
-                    tag: "An ninh mạng"
-                },
-                {
-                    keyword: "bản quyền",
-                    title: "Chia sẻ link xem phim, bóng đá lậu",
-                    summary: "Vi phạm Luật Sở hữu trí tuệ, phát tán nội dung bản quyền trái phép chịu mức phạt nặng tùy thuộc vào giá trị bản quyền.",
-                    tag: "Bản quyền số"
-                },
-                {
-                    keyword: "dữ liệu cá nhân",
-                    title: "Lộ lọt, mua bán thông tin cá nhân",
-                    summary: "Nghiêm cấm thu thập, mua bán trái phép CCCD, số điện thoại, tài khoản ngân hàng. Bảo vệ nghiêm ngặt bởi Nghị định 13/2023/NĐ-CP.",
-                    tag: "Bảo mật dữ liệu"
-                },
-                {
-                    keyword: "hack",
-                    title: "Xâm nhập trái phép tài khoản (Hack Facebook/Zalo)",
-                    summary: "Tội xâm nhập trái phép mạng máy tính quy định tại Điều 289 Bộ luật Hình sự với mức án tù lên đến 12 năm.",
-                    tag: "Tấn công mạng"
-                }
-            ];
-
-            const searchInput = document.getElementById('search-input');
-            const searchResultsContainer = document.getElementById('search-results');
-
-            function renderSearchResults(results) {
-                if (!searchResultsContainer) return;
-                if (results.length === 0) {
-                    searchResultsContainer.innerHTML = `
-                        <div class="col-span-full text-center py-10 glass-panel rounded-2xl border border-slate-800">
-                            <i class="fa-solid fa-face-question text-3xl text-slate-400 mb-2"></i>
-                            <p class="text-slate-400">Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác như "tin giả", "lừa đảo", "bản quyền"...</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                searchResultsContainer.innerHTML = results.map(item => `
-                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-                        <div>
-                            <span class="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold rounded-lg mb-3">${item.tag}</span>
-                            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed">${item.summary}</p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                            <span><i class="fa-solid fa-scale-balanced mr-1 text-emerald-400"></i> Luật An ninh mạng VN</span>
-                            <span class="font-mono text-emerald-400 font-semibold">Chuẩn pháp lý</span>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            if (searchInput && searchResultsContainer) {
-                renderSearchResults(searchDatabase);
-                searchInput.addEventListener('input', (e) => {
-                    const query = e.target.value.toLowerCase().trim();
-                    if (!query) {
-                        renderSearchResults(searchDatabase);
-                        return;
-                    }
-                    const filtered = searchDatabase.filter(item => 
-                        item.keyword.toLowerCase().includes(query) || 
-                        item.title.toLowerCase().includes(query) || 
-                        item.summary.toLowerCase().includes(query) ||
-                        item.tag.toLowerCase().includes(query)
-                    );
-                    renderSearchResults(filtered);
-                });
-            }
-
-            const quizData = [
-                {
-                    question: "Hành vi chia sẻ (share) bài viết chứa thông tin sai sự thật, bôi nhọ người khác trên Facebook có vi phạm pháp luật không?",
-                    options: [
-                        "Không vi phạm vì mình không phải là người viết ra bài đó.",
-                        "Có vi phạm và chịu trách nhiệm liên đới nếu phát tán thông tin sai sự thật.",
-                        "Chỉ vi phạm khi tài khoản có trên 10.000 lượt theo dõi.",
-                        "Pháp luật Việt Nam chưa có quy định xử lý hành vi này."
-                    ],
-                    correct: 1
-                },
-                {
-                    question: "Theo Luật An ninh mạng, hành vi nào sau đây bị nghiêm cấm trên không gian mạng?",
-                    options: [
-                        "Đăng tải hình ảnh phong cảnh, du lịch cá nhân.",
-                        "Tổ chức hội thảo trực tuyến về học tập.",
-                        "Sử dụng không gian mạng để tống tiền, lừa đảo, chiếm đoạt tài sản.",
-                        "Trao đổi kiến thức lập trình và công nghệ."
-                    ],
-                    correct: 2
-                },
-                {
-                    question: "Khi bị người khác dùng tài khoản ảo chửi bới, lăng mạ trên mạng xã hội, bạn nên làm gì đầu tiên?",
-                    options: [
-                        "Chửi lại thật nặng để đôi co ăn thua đủ.",
-                        "Chụp màn hình làm bằng chứng, không tranh cãi và trình báo cơ quan chức năng.",
-                        "Xóa tài khoản mạng xã hội ngay lập tức.",
-                        "Đăng tải thông tin cá nhân của họ lên mạng xã hội để trả thù."
-                    ],
-                    correct: 1
-                },
-                {
-                    question: "Hành vi tự ý thu thập, mua bán dữ liệu cá nhân (số điện thoại, CCCD) của người khác khi chưa được phép bị xử lý thế nào?",
-                    options: [
-                        "Hoàn toàn hợp pháp trong thời đại số.",
-                        "Chỉ bị nhắc nhở cảnh cáo nhẹ nhàng.",
-                        "Vi phạm pháp luật nghiêm trọng về bảo vệ dữ liệu cá nhân và có thể bị phạt tiền hoặc truy cứu hình sự.",
-                        "Chỉ bị phạt nếu bên mua khiếu nại."
-                    ],
-                    correct: 2
-                },
-                {
-                    question: "Cơ quan nào chủ trì quản lý nhà nước về an ninh mạng tại Việt Nam?",
-                    options: [
-                        "Bộ Thông tin và Truyền thông kết hợp với Bộ Công an và các cơ quan liên quan.",
-                        "Chỉ riêng các doanh nghiệp cung cấp mạng viễn thông.",
-                        "Các hội nhóm quản trị viên mạng xã hội Facebook.",
-                        "Các tổ chức quốc tế về Internet."
-                    ],
-                    correct: 0
-                }
-            ];
-
-            let currentQuestion = 0;
-            let score = 0;
-            let answered = false;
-
-            const questionTracker = document.getElementById('question-tracker');
-            const quizScoreLive = document.getElementById('quiz-score-live');
-            const questionText = document.getElementById('question-text');
-            const optionsBox = document.getElementById('options-box');
-            const nextQuestionBtn = document.getElementById('next-question-btn');
-            const quizContainer = document.getElementById('quiz-container');
-            const quizResult = document.getElementById('quiz-result');
-            const finalScoreText = document.getElementById('final-score-text');
-            const restartQuizBtn = document.getElementById('restart-quiz-btn');
-
-            function loadQuizQuestion() {
-                if (!questionText || !optionsBox) return;
-                answered = false;
-                if (nextQuestionBtn) nextQuestionBtn.classList.add('hidden');
-                
-                const q = quizData[currentQuestion];
-                if (questionTracker) questionTracker.textContent = `Câu hỏi ${currentQuestion + 1} / ${quizData.length}`;
-                if (quizScoreLive) quizScoreLive.textContent = `Điểm số: ${score}`;
-                questionText.textContent = q.question;
-
-                optionsBox.innerHTML = q.options.map((opt, index) => `
-                    <button type="button" data-index="${index}" class="quiz-option-btn w-full text-left p-4 rounded-2xl border border-slate-800 bg-slate-900/80 hover:border-emerald-500 hover:bg-emerald-500/10 transition-all font-medium text-slate-200 flex items-center justify-between cursor-pointer">
-                        <span>${opt}</span>
-                        <span class="w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center text-xs text-slate-400 font-bold ml-2 flex-shrink-0">${String.fromCharCode(65 + index)}</span>
-                    </button>
-                `).join('');
-
-                const optionBtns = optionsBox.querySelectorAll('.quiz-option-btn');
-                optionBtns.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const idx = parseInt(btn.getAttribute('data-index'));
-                        handleQuizAnswer(idx, optionBtns);
-                    });
-                });
-            }
-
-            function handleQuizAnswer(selectedIndex, optionBtns) {
-                if (answered) return;
-                answered = true;
-
-                const q = quizData[currentQuestion];
-
-                optionBtns.forEach((btn, idx) => {
-                    btn.disabled = true;
-                    if (idx === q.correct) {
-                        btn.classList.remove('border-slate-800', 'bg-slate-900/80');
-                        btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-emerald-300');
-                    } else if (idx === selectedIndex) {
-                        btn.classList.remove('border-slate-800', 'bg-slate-900/80');
-                        btn.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-300');
-                    }
-                });
-
-                if (selectedIndex === q.correct) {
-                    score++;
-                    if (quizScoreLive) quizScoreLive.textContent = `Điểm số: ${score}`;
-                }
-
-                if (currentQuestion < quizData.length - 1) {
-                    if (nextQuestionBtn) nextQuestionBtn.classList.remove('hidden');
-                } else {
-                    setTimeout(() => {
-                        if (quizContainer && quizResult) {
-                            quizContainer.classList.add('hidden');
-                            quizResult.classList.remove('hidden');
-                            if (finalScoreText) finalScoreText.textContent = `Bạn đã trả lời đúng ${score} / ${quizData.length} câu hỏi.`;
-                            if (score >= 4 && typeof confetti === 'function') {
-                                confetti({
-                                    particleCount: 120,
-                                    spread: 80,
-                                    origin: { y: 0.6 }
-                                });
-                            }
-                        }
-                    }, 800);
-                }
-            }
-
-            if (nextQuestionBtn) {
-                nextQuestionBtn.addEventListener('click', () => {
-                    currentQuestion++;
-                    loadQuizQuestion();
-                });
-            }
-
-            if (restartQuizBtn) {
-                restartQuizBtn.addEventListener('click', () => {
-                    currentQuestion = 0;
-                    score = 0;
-                    if (quizResult && quizContainer) {
-                        quizResult.classList.add('hidden');
-                        quizContainer.classList.remove('hidden');
-                    }
-                    loadQuizQuestion();
-                });
-            }
-
-            if (questionText) {
-                loadQuizQuestion();
-            }
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
         });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.2 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.85;
+                this.speedY = (Math.random() - 0.5) * 0.85;
+                this.isCyan = Math.random() > 0.35;
+                this.color = this.isCyan ? 'rgba(34, 211, 238, 0.8)' : 'rgba(192, 132, 252, 0.8)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = this.isCyan ? '#22d3ee' : '#c084fc';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 13000), 100);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        const opacity = 1 - (dist / 130);
+                        ctx.strokeStyle = `rgba(34, 211, 238, ${opacity * 0.25})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dxM = particles[a].x - mouse.x;
+                    const dyM = particles[a].y - mouse.y;
+                    const distM = Math.sqrt(dxM * dxM + dyM * dyM);
+                    if (distM < mouse.radius) {
+                        const opacity = 1 - (distM / mouse.radius);
+                        ctx.strokeStyle = `rgba(192, 132, 252, ${opacity * 0.55})`;
+                        ctx.lineWidth = 1.3;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        animate();
     </script>
 </body>
 </html>
